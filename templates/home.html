@@ -10,11 +10,11 @@
 				<div class="card box-shadow {{resort.name}}">
 					<div class="card-img-top" style="position: relative;">
 						<!-- <h2 class="bottom-left">{{resort.name}}</h2> -->
-						<img class="card-img-top" style="height: 225px; width: 100%; display: block; object-fit: cover; /*opacity: 0.8*/" src="/static/{{resort.img}}" data-holder-rendered="true">
+						<img class="card-img-top" style="height: 225px; width: 100%; display: block; object-fit: cover; /*opacity: 0.8*/" src="{{ url_for('static', filename=resort.img) }}" data-holder-rendered="true">
 					</div>
 					<div class="card-body">
 						<h2 class="article-title">
-							<a href="/{{resort.name | lower}}">{{resort.name}}</a>
+							<a href="/resort/{{resort.name | lower}}">{{resort.name}}</a>
 						</h2>
 						<p>As of {{resort.latest_report.last_updated_date}}</p>
 						<ul>
@@ -27,6 +27,6 @@
 			{% endfor %}
 		</div>
 	</div>
-	<a href="https://protectourwinters.org/"><img style="display: block; margin-top: 1em; margin-left: auto; margin-right: auto;" src="/static/pow-main-logo.svg" alt="Protect Our Winters" id="logo" data-height-percentage="66" data-actual-width="1417" data-actual-height="476"></a>
+	<a href="https://protectourwinters.org/"><img style="display: block; margin-top: 1em; margin-left: auto; margin-right: auto;" src="{{ url_for('static', filename='pow-main-logo.svg') }}" alt="Protect Our Winters" id="logo" data-height-percentage="66" data-actual-width="1417" data-actual-height="476"></a>
 </div>
 {% endblock content %}

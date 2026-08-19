@@ -4,7 +4,7 @@
 <p>Compare reports from Tahoe area resorts here.</p>
 <div class="album py-5 bg-light">
 <table class="table table-hover">
-	<thead class="thead-dark">
+	<thead class="table-dark">
 		<tr>
 			<td scope="col"><b>Resort</b></td>
 			<td scope="col"><b>Date of Report</b></td>
@@ -21,7 +21,7 @@
 	<tbody>	
 		{% for resort in resorts['resorts'] %}
 		<tr>
-			<td><a href="/{{resort.name | lower}}">{{resort.name}}</a></td>
+			<td><a href="/resort/{{resort.name | lower}}">{{resort.name}}</a></td>
 			<td>{{resort.latest_report.last_updated_date}}</td>
 			<td>{{resort.latest_report.day}} {{resort.latest_report.units}}</td>
 			<td>{{resort.latest_report.two_day}} {{resort.latest_report.units}}</td>

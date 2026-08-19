@@ -1,9 +1,10 @@
+import argparse
+import os
+from datetime import date, datetime
+
+from bs4 import BeautifulSoup
 from selenium import webdriver
 from selenium.webdriver.firefox.options import Options
-from bs4 import BeautifulSoup
-from datetime import date, datetime
-import sys
-import os
 
 heavenly = "https://www.skiheavenly.com/"
 kirkwood = "https://www.kirkwood.com/"
@@ -18,44 +19,53 @@ resorts = {
 	'Northstar': northstar
 }
 
-def getMostRecentReports():
-	# Headless seems to crash in ubuntu so will test in the live env with headless.
+def getMostRecentReports(dumpHtmlDir=None, headless=True):
 	options = Options()
-	# options.headless = True
-	path = os.getcwd()+"/src/geckodriver/geckodriver"
-	driver = webdriver.Firefox(options=options, executable_path=path)
+	if headless:
+		options.add_argument("-headless")
+	# No executable_path/geckodriver path needed: Selenium Manager (bundled since
+	# Selenium 4.6) downloads and caches the matching geckodriver automatically.
+	driver = webdriver.Firefox(options=options)
 
 	reports = {}
 
-	for resort in resorts:
-		page = ""
-		failure = False
+	try:
+		for resort in resorts:
+			# One resort's markup breaking (parseSnowPage/parseLiftPage print the
+			# specific selector that failed) shouldn't cost us the other two —
+			# skip just this resort and keep going.
+			try:
+				page = getPage(driver, resorts[resort] + snowAndWeatherReports)
+				dumpHtml(dumpHtmlDir, resort, "snow", page)
+				thisReport = parseSnowPage(page, resort)
 
-		# Tries to get snow info
-		try:
-			page = getPage(driver, resorts[resort]+snowAndWeatherReports)
-			thisReport = parseSnowPage(page, resort)
-		except Exception as e:
-			failure = True
-			page = ""
-			raise e
+				page = getPage(driver, resorts[resort] + terrainAndLiftStatus)
+				dumpHtml(dumpHtmlDir, resort, "lift", page)
+				thisReport.update(parseLiftPage(page, resort))
+			except Exception as e:
+				# The parse functions print their own diagnostic before re-raising,
+				# but a failure in getPage() (e.g. a Selenium timeout/driver crash)
+				# reaches this except with nothing printed yet -- include {e} here
+				# so the message is self-contained regardless of where it came from.
+				print(f"Skipping {resort}: failed to fetch or parse its report ({e}).")
+				continue
 
-		# Tries to get terrain and lift status
-		try:
-			page = getPage(driver, resorts[resort]+terrainAndLiftStatus)
-			thisReport.update(parseLiftPage(page, resort))
-		except Exception as e:
-			failure = True
-			page = ""
-			raise e
+			reports[resort] = thisReport
+	finally:
+		# quit() (not close()) tears down the whole browser session, including the
+		# geckodriver process it spawned. close() only closes the current window and
+		# leaves both processes running.
+		driver.quit()
 
-		if not failure:
-			reports[resort] = (thisReport)
-
-	# print("Reports returned:")
-	# print(reports)
-	driver.close()
 	return reports
+
+def dumpHtml(dumpHtmlDir, resort, pageLabel, html):
+	if not dumpHtmlDir:
+		return
+	os.makedirs(dumpHtmlDir, exist_ok=True)
+	path = os.path.join(dumpHtmlDir, f"{resort.lower()}-{pageLabel}.html")
+	with open(path, "w", encoding="utf-8") as f:
+		f.write(html)
 
 def getPage(driver, site):
 	driver.get(site)
@@ -76,7 +86,7 @@ def parseSnowPage(page, resort):
 
 	# Parse page with bs4
 	soup = BeautifulSoup(page, 'html.parser')
-	snowMeasurements = soup.findAll("h5", {"class": "snow_report__metrics__measurement c78__total1--v1"})
+	snowMeasurements = soup.find_all("h5", {"class": "snow_report__metrics__measurement c78__total1--v1"})
 
 	# Get info from each section
 	if report["resort"] != "Heavenly":
@@ -87,8 +97,9 @@ def parseSnowPage(page, resort):
 			report["snow_depth"] = int((snowMeasurements[4].get_text().split("in")[0]))
 			report["season_total"] = int((snowMeasurements[5].get_text().split("in")[0]))
 		except Exception as e:
-			print("Fricking selenium!@!?!?!>!@ FdSAfDSFas lkfjs")
-			raise 
+			print(f"Failed to parse snow report for {resort}: expected snow_report__metrics__measurement "
+				f"elements were not found or didn't match ({e}). The resort's page markup may have changed.")
+			raise
 	else:
 		try:
 			report["day"] = int((snowMeasurements[0].get_text().split("in")[0]))
@@ -97,8 +108,9 @@ def parseSnowPage(page, resort):
 			report["snow_depth"] = int((snowMeasurements[3].get_text().split("in")[0]))
 			report["season_total"] = int((snowMeasurements[4].get_text().split("in")[0]))
 		except Exception as e:
-			print("Fricking selenium!@!?!?!>!@ FdSAfDSFas lkfjs")
-			raise e
+			print(f"Failed to parse snow report for {resort}: expected snow_report__metrics__measurement "
+				f"elements were not found or didn't match ({e}). The resort's page markup may have changed.")
+			raise
 	return report
 
 def parseLiftPage(page, resort):
@@ -110,7 +122,7 @@ def parseLiftPage(page, resort):
 
 	# Parse page with bs4
 	soup = BeautifulSoup(page, 'html.parser')
-	liftTerrainStatus = soup.findAll("span", {"class": "c118__number1--v1"})
+	liftTerrainStatus = soup.find_all("span", {"class": "c118__number1--v1"})
 
 	# Get terrain and lift information
 	if report["resort"] == "Kirkwood":
@@ -118,12 +130,20 @@ def parseLiftPage(page, resort):
 		report["lifts_open"] = 10
 	else:
 		try:
-			report["open_acres"] = int(liftTerrainStatus[0].get_text().replace(",",""))
-			report["lifts_open"] = int(liftTerrainStatus[1].get_text().replace(",",""))
+			report["open_acres"] = int(liftTerrainStatus[0].get_text().replace(",", ""))
+			report["lifts_open"] = int(liftTerrainStatus[1].get_text().replace(",", ""))
 		except Exception as e:
-			print("Lift and terrain failed :'(")
-			raise e
+			print(f"Failed to parse lift/terrain status for {resort}: expected c118__number1--v1 "
+				f"elements were not found or didn't match ({e}). The resort's page markup may have changed.")
+			raise
 	return report
 
 if __name__ == '__main__':
-	getMostRecentReports()
+	parser = argparse.ArgumentParser(description="Scan resort sites for the latest snow/lift reports.")
+	parser.add_argument("--dump-html", metavar="DIR", default=None,
+		help="Write each fetched page's HTML to DIR before parsing, for debugging selector breakage.")
+	parser.add_argument("--no-headless", action="store_true",
+		help="Show the browser window instead of running headless. Useful alongside --dump-html "
+			"for watching what a resort's page actually does before it's parsed.")
+	args = parser.parse_args()
+	getMostRecentReports(dumpHtmlDir=args.dump_html, headless=not args.no_headless)

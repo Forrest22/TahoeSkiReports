@@ -2,7 +2,7 @@
 {% block content %}
 <div class="container">
 	<h1 class="bottom-left">{{resort.name}}</h1>
-	<img style="width:100%; background-size:cover;" class="rounded mx-auto d-block" src="static/{{resort.img}}">	
+	<img style="width:100%; background-size:cover;" class="rounded mx-auto d-block" src="{{ url_for('static', filename=resort.img) }}">
 </div>
 <div style="margin: 1em; padding: .25em;">
 	<h3>Current Conditions:</h3>

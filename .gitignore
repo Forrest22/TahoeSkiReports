@@ -1,7 +1,13 @@
 **/__pycach__
 **/env
+.venv
+# freeze.py builds docs/ under a temp dir here (same filesystem, for an atomic
+# swap) and always renames-or-removes it -- this only catches a leftover from
+# a hard interruption (e.g. SIGKILL) mid-build.
+tahoe-freeze-*
 **/src/geckodriver
 *.pyc
 *.DS_Store
 *.log
 *.tar.gz
+CLAUDE.md
