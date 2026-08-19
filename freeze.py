@@ -14,9 +14,11 @@ import shutil
 import tempfile
 from pathlib import Path
 
-# Must be set before importing reports, since reports.py reads these at import time.
-os.environ["TAHOE_OFFLINE"] = "1"
-os.environ["TAHOE_DEMO"] = "1"
+# Must be set before importing reports, since reports.py reads this at import
+# time. There's no separate "offline" toggle anymore -- reports.py never
+# fetches anything live regardless (see update_resorts.py), so the only
+# thing left to select is which cached file to read.
+os.environ["SNOW_REPORTS_DEMO"] = "1"
 
 import reports  # noqa: E402  (import after env vars are set, see above)
 
@@ -54,14 +56,14 @@ def discoverResortPages():
 
 	Can't come from url_map (the route has a dynamic segment, so Werkzeug has
 	no list of valid values), so enumerate from the same data source
-	reports.py itself resolves resort names against — reports.updateReports(),
-	which under TAHOE_OFFLINE+TAHOE_DEMO (set above) reads demo-reports.json.
-	This is what keeps a resort added to demo-reports.json from silently
-	missing its page here, the dynamic-route counterpart to discoverPages().
+	reports.py itself resolves resort names against — reports.loadReports(),
+	which under SNOW_REPORTS_DEMO (set above) reads demo-reports.json. This is
+	what keeps a resort added to demo-reports.json from silently missing its
+	page here, the dynamic-route counterpart to discoverPages().
 	"""
-	notTheDB = reports.updateReports()
+	notTheDB = reports.loadReports()
 	return {
-		f"/resort/{resort['name'].lower()}": f"{resort['name'].lower()}.html"
+		f"/resort/{resort['slug']}": f"{resort['slug']}.html"
 		for resort in notTheDB["resorts"]
 	}
 

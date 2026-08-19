@@ -94,3 +94,7 @@ a.article-title:hover {
 .account-heading {
   font-size: 2.5rem;
 }
+
+.placeholder-img {
+  background: linear-gradient(135deg, #5f788a 0%, #2184c7 100%);
+}
