@@ -2,17 +2,30 @@
 {% block content %}
 <div class="container">
 	<h1 class="bottom-left">{{resort.name}}</h1>
+	{% if resort.img %}
 	<img style="width:100%; background-size:cover;" class="rounded mx-auto d-block" src="{{ url_for('static', filename=resort.img) }}">
+	{% else %}
+	<div class="placeholder-img" style="width:100%; height:300px;"></div>
+	{% endif %}
 </div>
 <div style="margin: 1em; padding: .25em;">
-	<h3>Current Conditions:</h3>
-	<p>Last updated: {{resort.latest_report.last_updated_date}} at {{resort.latest_report.last_updated_time}} PST</p>
-	<p>24 Hours: {{resort.latest_report.day}} {{resort.latest_report.units}}</p>
-	<p>48 Hours: {{resort.latest_report.two_day}} {{resort.latest_report.units}}</p>
-	<p>7 Days: {{resort.latest_report.seven_day}} {{resort.latest_report.units}}</p>
-	<p>Snow Depth: {{resort.latest_report.snow_depth}} {{resort.latest_report.units}}</p>
-	<p>Season Total: {{resort.latest_report.season_total}} {{resort.latest_report.units}}</p>
-	<p>Open Acres: {{resort.latest_report.open_acres}}</p>
-	<p>Lifts Open: {{resort.latest_report.lifts_open}} ({{ ((resort.latest_report.lifts_open / resort.total_lifts) * 100) | round(1)}}%)</p>
+	<h3>Current Conditions</h3>
+	<p>As of {{resort.conditions.updated_at[:10]}} UTC &mdash; from <a href="https://open-meteo.com/">Open-Meteo</a></p>
+	<p>24 Hours: {{resort.conditions.day_in}} in.</p>
+	<p>48 Hours: {{resort.conditions.two_day_in}} in.</p>
+	<p>7 Days: {{resort.conditions.seven_day_in}} in.</p>
+	<p>Snow Depth: {{resort.conditions.snow_depth_in}} in.</p>
+	<p>Season Total: {{resort.conditions.season_total_in}} in.</p>
+
+	<h3>Terrain</h3>
+	<p>Region: {{resort.terrain.region}}</p>
+	<p>Runs: {{resort.terrain.run_count}}</p>
+	<p>Lifts: {{resort.terrain.lift_count}}</p>
+	<p>Vertical Drop: {{resort.terrain.vertical_drop_m | meters_to_feet}} ft</p>
+	<p>Elevation: {{resort.terrain.min_elevation_m | meters_to_feet}}&ndash;{{resort.terrain.max_elevation_m | meters_to_feet}} ft</p>
+	{% if resort.terrain.bearing_mean is not none %}
+	<p>Predominant run orientation: {{resort.terrain.bearing_mean | compass_label}}-facing</p>
+	{% endif %}
+	<p class="text-muted">Terrain stats from <a href="https://openskistats.org/">OpenSkiStats</a>, sourced from OpenStreetMap contributors.</p>
 </div>
 {% endblock content %}

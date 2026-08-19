@@ -1,11 +1,20 @@
-**/__pycach__
+**/__pycache__
 **/env
 .venv
+# The live, locally-refreshed data cache written by update_resorts.py /
+# add_resort.py -- never committed. demo-reports.json is the tracked
+# snapshot (both the Pages demo and the bootstrap seed for a fresh checkout).
+reports.json
+reports.json.tmp
+reports.json.lock
+# Cached copy of openskistats.org's ski-areas.json, downloaded by
+# update_resorts.py/add_resort.py (with conditional-GET caching) rather than
+# on every run.
+.cache/
 # freeze.py builds docs/ under a temp dir here (same filesystem, for an atomic
 # swap) and always renames-or-removes it -- this only catches a leftover from
 # a hard interruption (e.g. SIGKILL) mid-build.
 tahoe-freeze-*
-**/src/geckodriver
 *.pyc
 *.DS_Store
 *.log

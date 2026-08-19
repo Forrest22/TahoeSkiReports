@@ -1,1 +1,120 @@
-{"resorts": [{"name": "Kirkwood", "img": "kirkwood-bg.jpg", "total_lifts": 14, "latest_report": {"resort": "Kirkwood", "day": 0, "two_day": 0, "seven_day": 2, "snow_depth": 52, "season_total": 191, "last_updated_date": "2020-02-06", "last_updated_time": "10:34", "units": "in.", "open_acres": 2300, "lifts_open": 10}, "reports": [{"resort": "Kirkwood", "day": 0, "two_day": 0, "seven_day": 2, "snow_depth": 52, "season_total": 191, "last_updated_date": "2020-02-06", "last_updated_time": "10:30", "units": "in.", "open_acres": 2300, "lifts_open": 10}, {"resort": "Kirkwood", "day": 0, "two_day": 0, "seven_day": 2, "snow_depth": 52, "season_total": 191, "last_updated_date": "2020-02-06", "last_updated_time": "10:26", "units": "in.", "open_acres": 2300, "lifts_open": 10}, {"resort": "Kirkwood", "day": 0, "two_day": 0, "seven_day": 2, "snow_depth": 52, "season_total": 191, "last_updated_date": "2020-02-06", "last_updated_time": "10:24", "units": "in.", "open_acres": 2300, "lifts_open": 10}, {"resort": "Kirkwood", "day": 0, "two_day": 0, "seven_day": 2, "snow_depth": 52, "season_total": 191, "last_updated_date": "2020-02-06", "last_updated_time": "10:21", "units": "in.", "open_acres": 2300, "lifts_open": 10}, {"resort": "Kirkwood", "day": 0, "two_day": 0, "seven_day": 0, "snow_depth": 52, "season_total": 191, "last_updated_date": "2020-02-06", "last_updated_time": "10:12", "units": "in.", "open_acres": 2300, "lifts_open": 10}, {"resort": "Kirkwood", "day": 0, "two_day": 0, "seven_day": 0, "snow_depth": 52, "season_total": 191, "last_updated_date": "2020-02-06", "last_updated_time": "10:10", "units": "in.", "open_acres": 2300, "lifts_open": 10}, {}]}, {"name": "Heavenly", "img": "heavenly-bg.jpg", "total_lifts": 28, "latest_report": {"resort": "Heavenly", "day": 0, "two_day": 0, "seven_day": 2, "snow_depth": 42, "season_total": 183, "last_updated_date": "2020-02-06", "last_updated_time": "10:33", "units": "in.", "open_acres": 4704, "lifts_open": 28}, "reports": [{"resort": "Heavenly", "day": 0, "two_day": 0, "seven_day": 2, "snow_depth": 42, "season_total": 183, "last_updated_date": "2020-02-06", "last_updated_time": "10:30", "units": "in.", "open_acres": 4704, "lifts_open": 28}, {"resort": "Heavenly", "day": 0, "two_day": 0, "seven_day": 2, "snow_depth": 42, "season_total": 183, "last_updated_date": "2020-02-06", "last_updated_time": "10:26", "units": "in.", "open_acres": 4704, "lifts_open": 28}, {"resort": "Heavenly", "day": 0, "two_day": 0, "seven_day": 2, "snow_depth": 42, "season_total": 183, "last_updated_date": "2020-02-06", "last_updated_time": "10:23", "units": "in.", "open_acres": 4704, "lifts_open": 28}, {"resort": "Heavenly", "day": 0, "two_day": 0, "seven_day": 2, "snow_depth": 42, "season_total": 183, "last_updated_date": "2020-02-06", "last_updated_time": "10:21", "units": "in.", "open_acres": 4704, "lifts_open": 28}, {"resort": "Heavenly", "day": 0, "two_day": 0, "seven_day": 0, "snow_depth": 42, "season_total": 183, "last_updated_date": "2020-02-06", "last_updated_time": "10:11", "units": "in.", "open_acres": 4704, "lifts_open": 28}, {"resort": "Heavenly", "day": 0, "two_day": 0, "seven_day": 0, "snow_depth": 42, "season_total": 183, "last_updated_date": "2020-02-06", "last_updated_time": "10:09", "units": "in.", "open_acres": 4704, "lifts_open": 28}, {}]}, {"name": "Northstar", "img": "northstar-bg.jpg", "total_lifts": 20, "latest_report": {"resort": "Northstar", "day": 0, "two_day": 0, "seven_day": 2, "snow_depth": 52, "season_total": 197, "last_updated_date": "2020-02-06", "last_updated_time": "10:34", "units": "in.", "open_acres": 2817, "lifts_open": 15}, "reports": [{"resort": "Northstar", "day": 0, "two_day": 0, "seven_day": 2, "snow_depth": 52, "season_total": 197, "last_updated_date": "2020-02-06", "last_updated_time": "10:31", "units": "in.", "open_acres": 2817, "lifts_open": 15}, {"resort": "Northstar", "day": 0, "two_day": 0, "seven_day": 2, "snow_depth": 52, "season_total": 197, "last_updated_date": "2020-02-06", "last_updated_time": "10:27", "units": "in.", "open_acres": 2817, "lifts_open": 15}, {"resort": "Northstar", "day": 0, "two_day": 0, "seven_day": 2, "snow_depth": 52, "season_total": 197, "last_updated_date": "2020-02-06", "last_updated_time": "10:24", "units": "in.", "open_acres": 2817, "lifts_open": 15}, {"resort": "Northstar", "day": 0, "two_day": 0, "seven_day": 0, "snow_depth": 2, "season_total": 52, "last_updated_date": "2020-02-06", "last_updated_time": "10:22", "units": "in.", "open_acres": 2817, "lifts_open": 15}, {"resort": "Northstar", "day": 0, "two_day": 0, "seven_day": 0, "snow_depth": 2, "season_total": 52, "last_updated_date": "2020-02-06", "last_updated_time": "10:12", "units": "in.", "open_acres": 2817, "lifts_open": 15}, {"resort": "Northstar", "day": 0, "two_day": 0, "seven_day": 0, "snow_depth": 2, "season_total": 52, "last_updated_date": "2020-02-06", "last_updated_time": "10:10", "open_acres": 2817, "lifts_open": 15}, {}]}], "last_updated_time": "2020-02-06T10:34:00"}
+{
+  "resorts": [
+    {
+      "slug": "kirkwood",
+      "name": "Kirkwood",
+      "img": "kirkwood-bg.jpg",
+      "openskistats_id": "207edac28d0ece59b86d3282c756fa4d2774ca0a",
+      "terrain": {
+        "region": "California",
+        "run_count": 50,
+        "lift_count": 13,
+        "vertical_drop_m": 560.0,
+        "min_elevation_m": 2381.5,
+        "max_elevation_m": 2941.5,
+        "bearing_mean": 39.2,
+        "latitude": 38.67705,
+        "longitude": -120.06581,
+        "websites": ["https://www.kirkwood.com/"],
+        "updated_at": "2026-08-19T21:43:29Z"
+      },
+      "conditions": {
+        "snow_depth_in": 0.0,
+        "day_in": 0.0,
+        "two_day_in": 0.0,
+        "seven_day_in": 0.0,
+        "season_total_in": 258.1,
+        "season_total_through": "2026-08-19",
+        "source": "open-meteo",
+        "updated_at": "2026-08-19T21:43:29Z"
+      }
+    },
+    {
+      "slug": "heavenly",
+      "name": "Heavenly",
+      "img": "heavenly-bg.jpg",
+      "openskistats_id": "53dd0fd9ec1c2ed9709b27830f36dcb87a31f8c3",
+      "terrain": {
+        "region": "Nevada",
+        "run_count": 139,
+        "lift_count": 26,
+        "vertical_drop_m": 1027.1,
+        "min_elevation_m": 2024.7,
+        "max_elevation_m": 3051.8,
+        "bearing_mean": 354.6,
+        "latitude": 38.93353,
+        "longitude": -119.90784,
+        "websites": [],
+        "updated_at": "2026-08-19T21:43:29Z"
+      },
+      "conditions": {
+        "snow_depth_in": 0.0,
+        "day_in": 0.0,
+        "two_day_in": 0.0,
+        "seven_day_in": 0.0,
+        "season_total_in": 117.1,
+        "season_total_through": "2026-08-19",
+        "source": "open-meteo",
+        "updated_at": "2026-08-19T21:43:29Z"
+      }
+    },
+    {
+      "slug": "northstar",
+      "name": "Northstar",
+      "img": "northstar-bg.jpg",
+      "openskistats_id": "b020ef56dfcba6ea62152501ff7a56918ebb9335",
+      "terrain": {
+        "region": "California",
+        "run_count": 125,
+        "lift_count": 20,
+        "vertical_drop_m": 704.4,
+        "min_elevation_m": 1920.7,
+        "max_elevation_m": 2625.1,
+        "bearing_mean": 352.0,
+        "latitude": 39.25784,
+        "longitude": -120.13576,
+        "websites": ["https://www.northstarcalifornia.com/"],
+        "updated_at": "2026-08-19T21:43:29Z"
+      },
+      "conditions": {
+        "snow_depth_in": 0.0,
+        "day_in": 0.0,
+        "two_day_in": 0.0,
+        "seven_day_in": 0.0,
+        "season_total_in": 128.1,
+        "season_total_through": "2026-08-19",
+        "source": "open-meteo",
+        "updated_at": "2026-08-19T21:43:29Z"
+      }
+    },
+    {
+      "slug": "palisades-tahoe",
+      "name": "Palisades Tahoe",
+      "img": null,
+      "openskistats_id": "8c92529c13c2ec8e67ea693eb500f4e0ddf08164",
+      "terrain": {
+        "region": "California",
+        "run_count": 109,
+        "lift_count": 30,
+        "vertical_drop_m": 773.8,
+        "min_elevation_m": 1889.7,
+        "max_elevation_m": 2663.5,
+        "bearing_mean": 24.2,
+        "latitude": 39.19066,
+        "longitude": -120.24925,
+        "websites": ["https://www.palisadestahoe.com", "https://whitewolftahoe.com/"],
+        "updated_at": "2026-08-19T21:43:29Z"
+      },
+      "conditions": {
+        "snow_depth_in": 0.0,
+        "day_in": 0.0,
+        "two_day_in": 0.0,
+        "seven_day_in": 0.0,
+        "season_total_in": 166.3,
+        "season_total_through": "2026-08-19",
+        "source": "open-meteo",
+        "updated_at": "2026-08-19T21:43:29Z"
+      }
+    }
+  ]
+}
